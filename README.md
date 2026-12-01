@@ -5,8 +5,8 @@
 ### **Turn Your Authenticated Google AI Studio Playground Session Into a Hardened, Loopback-Only OpenAI Agentic API — Built in Native Rust + Tauri v2 With Strict `$0` CDP-Only Billing Isolation.**
 
 [![Download v1.0.0](https://img.shields.io/badge/Download-v1.0.0_(Win64_%7C_macOS_arm64)-1f6feb?style=for-the-badge)](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.0.0)
-[![VirusTotal Win64 0/68](https://img.shields.io/badge/VirusTotal_Win64-0_%2F_68_Clean-2ea44f?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f)
-[![VirusTotal macOS 1/60](https://img.shields.io/badge/VirusTotal_macOS-1_%2F_60_(59_Clean)-d97706?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/d1a0b33ea77761f5cbb6474d78372cf27f76ffe67fb8072920b20324d76c3813)
+[![VirusTotal Win64 0/68](https://img.shields.io/badge/VirusTotal_Win64-0_%2F_68_Clean-2ea44f?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/c1ffb86a72001a199c4145edab5c595d9a31cd156292b2e3f00f43415ec35adc)
+[![VirusTotal macOS 1/60](https://img.shields.io/badge/VirusTotal_macOS-1_%2F_60_(59_Clean)-d97706?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/177d9e3758e733e4cb7a8f508d05cf327562783fe4d06321cfd10ecabee91ecb)
 [![Platform](https://img.shields.io/badge/Platform-Windows_x64_%7C_macOS_arm64-0078D6?style=for-the-badge)](#-download--installation)
 [![Built With](https://img.shields.io/badge/Built_With-Rust_%2B_Tauri_v2-DEA584?style=for-the-badge&logo=rust)](#-architecture--security-boundaries)
 [![Bind](https://img.shields.io/badge/Bind-127.0.0.1:8001_Loopback_Only-16A34A?style=for-the-badge)](#-security-opsec--privacy-guarantees)
@@ -57,11 +57,11 @@ Built for **Goose Desktop**, **Goose Web**, **T3 Code**, Cursor, Cline, Continue
 
 | Release | Platform | File | Size | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`v1.0.0`** *(Latest)* | **Windows 10/11 (`x64`)** | [`gaistudioproxy.exe`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy.exe) | `16,239,616` bytes (`15.49 MiB`) | `B76C93F161BE74FCADA0B1A8FA6A45FCCDE15A32962F69AD21D4B7D763C3CB5F` | [**`0 / 68` Clean**](https://www.virustotal.com/gui/file/b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f) |
-| **`v1.0.0`** *(Latest)* | **macOS Apple Silicon (`arm64`)** | [`gaistudioproxy_1.0.0_macos-arm64.dmg`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy_1.0.0_macos-arm64.dmg) | `5,126,653` bytes (`4.89 MiB`) | `D1A0B33EA77761F5CBB6474D78372CF27F76FFE67FB8072920B20324D76C3813` | [**`1 / 60`** (`59/60` Clean)*](https://www.virustotal.com/gui/file/d1a0b33ea77761f5cbb6474d78372cf27f76ffe67fb8072920b20324d76c3813) |
+| **`v1.0.0`** *(Latest)* | **Windows 10/11 (`x64`)** | [`gaistudioproxy.exe`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy.exe) | `18,957,312` bytes (`18.08 MiB`) | `C1FFB86A72001A199C4145EDAB5C595D9A31CD156292B2E3F00F43415EC35ADC` | [**`0 / 68` Clean**](https://www.virustotal.com/gui/file/c1ffb86a72001a199c4145edab5c595d9a31cd156292b2e3f00f43415ec35adc) |
+| **`v1.0.0`** *(Latest)* | **macOS Apple Silicon (`arm64`)** | [`gaistudioproxy_1.0.0_macos-arm64.dmg`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy_1.0.0_macos-arm64.dmg) | `6,796,767` bytes (`6.48 MiB`) | `177D9E3758E733E4CB7A8F508D05CF327562783FE4D06321CFD10ECABEE91ECB` | [**`1 / 60`** (`59/60` Clean)*](https://www.virustotal.com/gui/file/177d9e3758e733e4cb7a8f508d05cf327562783fe4d06321cfd10ecabee91ecb) |
 | **`v1.0.0`** | **Checksums** | [`SHA256SUMS.txt`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/SHA256SUMS.txt) | `188` bytes | — | — |
 
-*\*Transparency note on macOS DMG (`1/60`): `59 / 60` engines reported `Undetected`; `Microsoft` flagged `Trojan:Script/Wacatac.B!ml` (a common generic ML heuristic on unsigned `.dmg` containers). Both Windows and macOS binaries were compiled natively from the same audited Rust source with `cargo clippy -- -D warnings`, `cargo test`, and `--smoke-test` passing.*
+*\*Transparency note on macOS DMG (`1/60`): `59 / 60` engines reported `Undetected`; `Microsoft` flagged `Trojan:Script/Wacatac.C!ml` (a common generic ML heuristic on unsigned `.dmg` containers). Both Windows and macOS binaries were compiled natively with pure-Rust TLS (`rustls-tls`) from the same audited Rust source with `cargo clippy -- -D warnings`, `cargo test`, and `--smoke-test` passing.*
 
 Verify locally before running:
 
@@ -82,17 +82,17 @@ shasum -a 256 gaistudioproxy_1.0.0_macos-arm64.dmg
 
 <table>
   <tr>
-    <th align="center">Windows x64 — <code>0 / 68</code> Clean (<a href="https://www.virustotal.com/gui/file/b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f">View VirusTotal Report</a>)</th>
-    <th align="center">macOS Apple Silicon <code>arm64</code> DMG — <code>1 / 60</code> (59 Clean) (<a href="https://www.virustotal.com/gui/file/d1a0b33ea77761f5cbb6474d78372cf27f76ffe67fb8072920b20324d76c3813">View VirusTotal Report</a>)</th>
+    <th align="center">Windows x64 — <code>0 / 68</code> Clean (<a href="https://www.virustotal.com/gui/file/c1ffb86a72001a199c4145edab5c595d9a31cd156292b2e3f00f43415ec35adc">View VirusTotal Report</a>)</th>
+    <th align="center">macOS Apple Silicon <code>arm64</code> DMG — <code>1 / 60</code> (59 Clean) (<a href="https://www.virustotal.com/gui/file/177d9e3758e733e4cb7a8f508d05cf327562783fe4d06321cfd10ecabee91ecb">View VirusTotal Report</a>)</th>
   </tr>
   <tr>
     <td align="center">
-      <a href="https://www.virustotal.com/gui/file/b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f">
+      <a href="https://www.virustotal.com/gui/file/c1ffb86a72001a199c4145edab5c595d9a31cd156292b2e3f00f43415ec35adc">
         <img src="./docs/screenshots/07-virustotal-win64.png" alt="VirusTotal Report Win64 0/68 Clean" width="100%" />
       </a>
     </td>
     <td align="center">
-      <a href="https://www.virustotal.com/gui/file/d1a0b33ea77761f5cbb6474d78372cf27f76ffe67fb8072920b20324d76c3813">
+      <a href="https://www.virustotal.com/gui/file/177d9e3758e733e4cb7a8f508d05cf327562783fe4d06321cfd10ecabee91ecb">
         <img src="./docs/screenshots/08-virustotal-macos-arm64.png" alt="VirusTotal Report macOS arm64 DMG 1/60" width="100%" />
       </a>
     </td>

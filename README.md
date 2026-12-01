@@ -6,7 +6,6 @@
 
 [![Download v1.0.0](https://img.shields.io/badge/Download-v1.0.0_(Win64_%7C_macOS_arm64)-1f6feb?style=for-the-badge)](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.0.0)
 [![VirusTotal Win64 0/68](https://img.shields.io/badge/VirusTotal_Win64-0_%2F_68_Clean-2ea44f?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/c1ffb86a72001a199c4145edab5c595d9a31cd156292b2e3f00f43415ec35adc)
-[![VirusTotal macOS 1/60](https://img.shields.io/badge/VirusTotal_macOS-1_%2F_60_(59_Clean)-d97706?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/177d9e3758e733e4cb7a8f508d05cf327562783fe4d06321cfd10ecabee91ecb)
 [![Platform](https://img.shields.io/badge/Platform-Windows_x64_%7C_macOS_arm64-0078D6?style=for-the-badge)](#-download--installation)
 [![Built With](https://img.shields.io/badge/Built_With-Rust_%2B_Tauri_v2-DEA584?style=for-the-badge&logo=rust)](#-architecture--security-boundaries)
 [![Bind](https://img.shields.io/badge/Bind-127.0.0.1:8001_Loopback_Only-16A34A?style=for-the-badge)](#-security-opsec--privacy-guarantees)

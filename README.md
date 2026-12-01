@@ -4,16 +4,16 @@
 
 ### **Turn Your Authenticated Google AI Studio Playground Session Into a Hardened, Loopback-Only OpenAI Desktop Proxy — Built in Native Rust + Tauri v2 With Zero Unexpected API Billing.**
 
-[![Download v1.0.0](https://img.shields.io/badge/Download-v1.0.0_(Windows_x64)-1f6feb?style=for-the-badge&logo=windows)](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.0.0)
-[![VirusTotal 0/68](https://img.shields.io/badge/VirusTotal-0_%2F_68_Clean-2ea44f?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f)
-[![Platform](https://img.shields.io/badge/Platform-Windows_10%2F11_x64-0078D6?style=for-the-badge&logo=windows)](#-download--quick-start)
+[![Download Windows](https://img.shields.io/badge/Windows-v1.0.0_(x64)-1f6feb?style=for-the-badge&logo=windows)](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy.exe)
+[![Download macOS arm64](https://img.shields.io/badge/macOS-v1.0.0_(Apple_Silicon_arm64)-333333?style=for-the-badge&logo=apple)](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy_1.0.0_macos-arm64.dmg)
+[![VirusTotal 0/68](https://img.shields.io/badge/VirusTotal_(Win_EXE)-0_%2F_68_Clean-2ea44f?style=for-the-badge&logo=virustotal)](https://www.virustotal.com/gui/file/b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f)
 [![Engine](https://img.shields.io/badge/Engine-Rust_%2B_Tauri_v2-dea584?style=for-the-badge&logo=rust)](#-architecture--security-boundaries)
 [![Billing Guard](https://img.shields.io/badge/Billing_Guard-%240_CDP--Only_Default-16a34a?style=for-the-badge)](#-architecture--security-boundaries)
 [![Catalog](https://img.shields.io/badge/Models-12_Verified_Models-8957e5?style=for-the-badge)](#-supported-model-catalog--thinking-matrix)
 
-**Native Rust + Tauri v2 Desktop App (`0 / 68` VirusTotal Clean) · Loopback-Only `127.0.0.1:8001` · Strict `$0` CDP-Only Default · Win32 Job Object Child Isolation · NTFS `icacls` Locked Config · Native Dark / Light Theme**
+**Native Rust + Tauri v2 Desktop App (Windows x64 `0 / 68` VirusTotal Clean & macOS Apple Silicon `arm64`) · Loopback-Only `127.0.0.1:8001` · Strict `$0` CDP-Only Default · Child Process Tree Isolation · Native Dark / Light Theme**
 
-[⬇️ Download `gaistudioproxy.exe` (v1.0.0)](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.0.0) · [Capabilities](#-key-capabilities-at-a-glance) · [Model Matrix](#-supported-model-catalog--thinking-matrix) · [Feature Showcase](#-feature-showcase) · [Security Architecture](#-architecture--security-boundaries) · [SHA-256 & VirusTotal](#-verify-binary-integrity)
+[⬇️ Windows `.exe` (v1.0.0)](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy.exe) · [⬇️ macOS `arm64` `.dmg` (v1.0.0)](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy_1.0.0_macos-arm64.dmg) · [Capabilities](#-key-capabilities-at-a-glance) · [Model Matrix](#-supported-model-catalog--thinking-matrix) · [Feature Showcase](#-feature-showcase) · [Security Architecture](#-architecture--security-boundaries) · [Checksums & VirusTotal](#-verify-binary-integrity)
 
 </div>
 
@@ -36,28 +36,48 @@ AI coding agents and local assistants — including **Goose Desktop**, **Goose W
 
 ## ⬇️ Download & Quick Start
 
-**System Requirements:** Windows 10 / Windows 11 (64-bit) with Chrome or Edge installed. No Python, Node.js, or Rust toolchain required.
+**System Requirements:**
+- **Windows 10 / 11 (x64):** Chrome or Edge installed. No Python, Node.js, or Rust toolchain required.
+- **macOS Apple Silicon (`arm64` / M1–M4):** macOS 10.15+ with Google Chrome, Microsoft Edge, Brave, or Chromium installed.
 
+### Windows (x64)
 1. Download **`gaistudioproxy.exe`** (`v1.0.0`) from [**GitHub Releases → `v1.0.0`**](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.0.0).
 2. *(Recommended)* Verify the SHA-256 checksum using PowerShell below.
-3. Double-click **`gaistudioproxy.exe`**, open the **Accounts** tab, and click **Sign In (Chrome)** to complete your one-time Google AI Studio login inside an isolated `chrome_profiles/<name>` profile directory.
+3. Double-click **`gaistudioproxy.exe`**, open **Accounts**, and click **Sign In (Chrome)** to complete your one-time Google AI Studio login inside an isolated `chrome_profiles/<name>` directory.
 4. Connect your client via **Quick Connect** (**Sync Goose** / **Refresh T3 Cache**) or point any OpenAI-compatible client to `http://127.0.0.1:8001/v1`.
+
+### macOS Apple Silicon (`arm64`)
+1. Download **`gaistudioproxy_1.0.0_macos-arm64.dmg`** (or `.app.zip`) from [**GitHub Releases → `v1.0.0`**](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.0.0).
+2. Open the DMG and drag **`gaistudioproxy.app`** into `/Applications`.
+3. Because the macOS build uses ad-hoc signing (`apple-darwin` CI build), clear the Gatekeeper quarantine attribute if macOS prompts on first launch:
+   ```bash
+   xattr -cr /Applications/gaistudioproxy.app
+   ```
+4. Launch **`gaistudioproxy`**, sign in once under **Accounts → Sign In (Chrome)** (data stored cleanly under `~/Library/Application Support/gaistudioproxy`), and connect Goose / T3 Code / OpenAI clients to `http://127.0.0.1:8001/v1`.
 
 ### 🔒 Verify Binary Integrity
 
-| Release | File | Size | SHA-256 | VirusTotal |
+| Platform | File | Size | SHA-256 | VirusTotal |
 | :--- | :--- | :--- | :--- | :--- |
-| **`v1.0.0`** *(Latest)* | [`gaistudioproxy.exe`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy.exe) | `16,239,616` bytes (`15.49 MiB`) | `b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f` | [**`0 / 68` Clean**](https://www.virustotal.com/gui/file/b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f) |
+| **Windows x64** (`v1.0.0`) | [`gaistudioproxy.exe`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy.exe) | `16,239,616` bytes (`15.49 MiB`) | `b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f` | [**`0 / 68` Clean**](https://www.virustotal.com/gui/file/b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f) |
+| **macOS `arm64`** (`v1.0.0`) | [`gaistudioproxy_1.0.0_macos-arm64.dmg`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy_1.0.0_macos-arm64.dmg) | `5,126,653` bytes (`4.89 MiB`) | `d1a0b33ea77761f5cbb6474d78372cf27f76ffe67fb8072920b20324d76c3813` | — |
+| **macOS `arm64`** (`v1.0.0`) | [`gaistudioproxy_1.0.0_macos-arm64.app.zip`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/gaistudioproxy_1.0.0_macos-arm64.app.zip) | `5,003,723` bytes (`4.77 MiB`) | `3fe1ae4699f5a22c019ade920fcc46577d944c58caeac4531921cc7619eb8a94` | — |
 
-Verify locally in PowerShell after downloading:
+Verify locally after downloading:
 
 ```powershell
+# Windows (PowerShell)
 (Get-FileHash -Path ".\gaistudioproxy.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
 # Expected: b76c93f161be74fcada0b1a8fa6a45fccde15a32962f69ad21d4b7d763c3cb5f
 ```
 
+```bash
+# macOS (Terminal)
+shasum -a 256 gaistudioproxy_1.0.0_macos-arm64.dmg gaistudioproxy_1.0.0_macos-arm64.app.zip
+```
+
 > [!NOTE]
-> `v1.0.0` is distributed as a single native compiled Windows x64 executable built from Rust + Tauri v2 (`0 / 68` security vendor detections on VirusTotal, scanned `2026-12-01 08:27:42 UTC`). Always verify the SHA-256 digest above before executing.
+> The Windows x64 executable (`gaistudioproxy.exe`) passed VirusTotal with **`0 / 68`** security vendor detections (`2026-12-01 08:27:42 UTC`). The macOS Apple Silicon (`aarch64-apple-darwin`) artifacts were compiled natively in CI with `cargo clippy -- -D warnings`, `cargo test`, and `--smoke-test` verified; separate [`SHA256_macos-arm64.txt`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.0.0/SHA256_macos-arm64.txt) checksums are included in Release `v1.0.0`.
 
 ![VirusTotal 0/68 Clean Verification](./docs/screenshots/07-virustotal-0-68.png)
 

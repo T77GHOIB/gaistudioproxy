@@ -4,17 +4,17 @@
 
 ### **Turn Your Authenticated Google AI Studio Playground Session Into a Hardened, Loopback-Only OpenAI Agentic API — With 1-Click 8-Step Workflow Automation, Self-Healing Cross-Laptop Storage, and Strict `$0` CDP-Only Billing Isolation.**
 
-[![Download v1.4.0](https://img.shields.io/badge/Download-v1.4.0_(Win64_%7C_macOS_arm64)-1f6feb?style=for-the-badge)](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.4.0)
+[![Download v1.4.1](https://img.shields.io/badge/Download-v1.4.1_(Win64_%7C_macOS_arm64)-1f6feb?style=for-the-badge)](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.4.1)
 [![Platform](https://img.shields.io/badge/Platform-Windows_x64_%7C_macOS_arm64-0078D6?style=for-the-badge)](#-download--installation)
 [![Built With](https://img.shields.io/badge/Built_With-Rust_%2B_Tauri_v2-DEA584?style=for-the-badge&logo=rust)](#-architecture--security-boundaries)
 [![Bind](https://img.shields.io/badge/Bind-127.0.0.1:8001_Loopback_Only-16A34A?style=for-the-badge)](#-security-opsec--privacy-guarantees)
 [![Billing Guard](https://img.shields.io/badge/Billing_Guard-%240_CDP--Only_Default-16A34A?style=for-the-badge)](#-what-is-gaistudioproxy)
-[![Workflow](https://img.shields.io/badge/Workflow-8--Step_Automation_%2B_Error_Logs-0891B2?style=for-the-badge)](#-whats-new-in-v140)
+[![Workflow](https://img.shields.io/badge/Workflow-8--Step_Automation_%2B_Error_Logs-0891B2?style=for-the-badge)](#-whats-new-in-v141)
 [![Catalog](https://img.shields.io/badge/Catalog-12_Verified_Models-8957e5?style=for-the-badge)](#-supported-model-catalog--thinking-matrix)
 
-**GAISTUDIOPROXY = Google AI Studio Proxy** *(a local desktop bridge studio for AI coding agents & OpenAI SDK clients)* · **Native Rust + Tauri v2 Standalone Binaries · Strict `$0` CDP-Only Default · Zero SQLite Cookie Scraping · Zero Cloud Telemetry**
+**GAISTUDIOPROXY = Google AI Studio Proxy** *(a local desktop bridge studio for AI coding agents & OpenAI SDK clients)* · **Native Rust + Tauri v2 Standalone Binaries · Standby-First Manual/Workflow Start · Strict `$0` CDP-Only Default · Zero SQLite Cookie Scraping · Zero Cloud Telemetry**
 
-[⬇️ Download v1.4.0](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.4.0) · [What's New in v1.4.0](#-whats-new-in-v140) · [Capabilities](#-key-capabilities-at-a-glance) · [Model Matrix](#-supported-model-catalog--thinking-matrix) · [Studio Showcase](#-studio-showcase--workspace-views) · [SHA-256 Verification](#-verify-binary-integrity-sha-256)
+[⬇️ Download v1.4.1](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.4.1) · [What's New in v1.4.1](#-whats-new-in-v141) · [Capabilities](#-key-capabilities-at-a-glance) · [Model Matrix](#-supported-model-catalog--thinking-matrix) · [Studio Showcase](#-studio-showcase--workspace-views) · [SHA-256 Verification](#-verify-binary-integrity-sha-256)
 
 </div>
 
@@ -35,22 +35,25 @@ Built for **Block Goose Desktop**, **Goose Web**, **T3 Code**, Cursor, Cline, Co
 
 ---
 
-## 🚀 What's New in `v1.4.0`
+## 🚀 What's New in `v1.4.1`
 
-- **⚡ New Menu: 1-Click Workflow Automation (`Workflow Automation`)**
+- **⏸️ Standby-First Startup (Manual Trigger & Workflow Start Only):**
+  - Opening `GAISTUDIOPROXY` no longer auto-binds port `127.0.0.1:8001` or auto-launches headless Chrome CDP in the background.
+  - The desktop app opens cleanly in **Standby Mode** (`Proxy Standby`) and only activates the loopback OpenAI proxy when you explicitly click **`Start Proxy`** (TopBar / Dashboard / API Gateway) or run **`1-Click Workflow Automation`** (Step `05` starts the loopback gateway automatically). Clicking **`Stop Proxy`** cleanly releases port `8001` and closes headless CDP without exiting the Studio app.
+- **🧹 Automatic Anti-Stale WebView2 Cache Purge & Windows AppUserModelID:**
+  - Deterministic compile-time FNV-1a UI fingerprint (`GAISTUDIO_UI_BUILD_ID`) paired with `.gaistudio_ui_build_stamp` automatically purges stale Edge WebView2 `EBWebView\Default\{Cache, Code Cache, GPUCache, Service Worker}` folders across `.exe` upgrades while strictly preserving `Local Storage`, `IndexedDB`, and operator preferences.
+  - Registers explicit Windows AppUserModelID (`T77GHOIB.gaistudioproxy`) for crisp taskbar pinning and ships with graceful WebView2 Runtime diagnostics.
+- **🎨 New Flagship 2K Squircle App Icon (`T77 GAIPROXY`):**
+  - Updated high-resolution desktop icons across Windows `.exe` (`.ico`), macOS `.app` / `.dmg` (`.icns`), System Tray, and Pro-NOC Studio header/favicon.
+- **⚡ 1-Click 8-Step Workflow Automation (`Workflow Automation`)**
   - **Live 8-Step Animated Graph** spanning Control Plane (`01` Chrome & Profile Check → `02` Chrome CDP & Sign-In → `03` Plan & Live Models → `04` Verify CDP Controls) and Data Plane / Harness (`05` Loopback & Billing Guard → `06` SSE & Tool Readiness → `07` Sync Goose & T3 Cache → `08` Launch Agentic Harness).
   - **Per-Step Status & Error Log Inspector:** Every single step (`01`–`08`) tracks its own status (`PENDING`, `RUNNING`, `SIGN-IN`, `COMPLETED`, `SKIPPED`, `ERROR`), duration, live detail, expandable **Diagnostic & Error Log** drawer, 1-click **Copy Error Log**, and 1-click **Filter Main Log** linkage.
   - **Pro-NOC `LiveLogViewer`:** Filter step events by severity (`ALL` / `INFO` / `WARN` / `ERROR`) or per-step stream chips, highlight search matches, toggle Live Tail, copy all lines, or export `.log` files — styled cleanly in both **Dark Mode** and **Light Mode**.
   - **Human-in-the-Loop Sign-In Pause/Resume:** Automatically opens Chrome and pauses at Step `02` if the profile needs Google Sign-In / 2FA, resuming the pipeline cleanly once authenticated.
-- **🛡️ Cross-Laptop Self-Healing `cache.db` & Portable Data Directory**
-  - Unified canonical SQLite schema with automatic non-destructive migration, `PRAGMA busy_timeout = 5000`, `PRAGMA quick_check(1)` + write round-trip verification, WAL-to-`DELETE` fallback, corrupt-file auto-recreate, and automatic fallback to OS temp directory or `:memory:` so `cache.db` never errors on another machine.
-  - Automatic read-only install directory detection (`is_dir_writable` probe) with clean fallback to `%LOCALAPPDATA%\gaistudioproxy` (Windows) or `~/Library/Application Support/gaistudioproxy` (macOS), plus stale copied `.env` path recovery.
-- **🍎 Native macOS Apple Silicon (`arm64`) Feature Parity**
-  - POSIX `0700` profile permission auditing and 1-click ACL hardening (`chmod 0700`), native macOS Finder folder picker (`osascript`), Chrome window focus helper for 2FA Sign-In, macOS Chrome/Edge/Brave/sibling profile discovery under `~/Library/Application Support/`, and Goose / T3 Code `.app` + Homebrew detection.
-- **🗂️ Google AI Studio Chat History Manager, Empirical CDP Controls Self-Check & Dependency Doctor**
-  - Manage saved `aistudio.google.com/library` prompts in an isolated temporary CDP tab without interrupting active proxy turns.
-  - Verify live AI Studio Playground DOM controls (`ms-prompt-box`, `ms-run-button`, model carousel, blocking dialogs) and inspect OS/browser/ACL/`cache.db` health from **Dependency Doctor**.
-  - **Non-Clobbering Goose & Multi-Instance T3 Code Sync:** Updates only `custom_providers/gaistudio_pro.json` and the AI Studio T3 Code ACP cache without overwriting sibling providers.
+- **🛡️ Cross-Laptop Self-Healing `cache.db`, Portable Data Paths & Native macOS ARM64 Parity**
+  - Unified canonical SQLite schema with automatic non-destructive migration, `PRAGMA busy_timeout = 5000`, `PRAGMA quick_check(1)` + write round-trip verification, WAL-to-`DELETE` fallback, corrupt-file auto-recreate, and automatic OS temp-dir / `:memory:` fallbacks.
+  - Automatic read-only install directory detection (`is_dir_writable` probe) falling back cleanly to `%LOCALAPPDATA%\gaistudioproxy` (Windows) or `~/Library/Application Support/gaistudioproxy` (macOS), plus stale copied `.env` path recovery.
+  - Native macOS ARM64 POSIX `0700` ACL hardening, Finder folder picker (`osascript`), Chrome window focus for 2FA Sign-In, macOS Chrome/Edge/Brave/sibling profile discovery, Goose/T3 `.app` detection, **Google AI Studio Chat History Manager (`/library`)**, **Empirical CDP Controls Self-Check**, **Dependency Doctor**, and **Non-Clobbering Goose & Multi-Instance T3 Code Sync**.
 
 ---
 
@@ -59,25 +62,25 @@ Built for **Block Goose Desktop**, **Goose Web**, **T3 Code**, Cursor, Cline, Co
 **System Requirements:** Windows 10/11 (64-bit) with Chrome or Edge **or** macOS 11+ Apple Silicon (`arm64` / M1–M4) with Google Chrome, Microsoft Edge, Brave, or Chromium installed. Zero Python, Node.js, or Rust runtime dependencies required.
 
 ### Windows 10 / 11 (`x64`)
-1. Download **`gaistudioproxy.exe`** from [**GitHub Releases → `v1.4.0`**](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.4.0) and place it in any folder.
+1. Download **`gaistudioproxy.exe`** from [**GitHub Releases → `v1.4.1`**](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.4.1) and place it in any folder.
 2. *(Recommended)* Verify the SHA-256 digest below before launching.
-3. Launch **`gaistudioproxy.exe`**, open **Workflow Automation** → click **Start 1-Click Workflow** (or open **Chrome CDP & Profiles → Sign In (Chrome)**), complete your one-time Google AI Studio login inside an isolated profile, and connect Goose, T3 Code, or any OpenAI client to `http://127.0.0.1:8001/v1`.
+3. Launch **`gaistudioproxy.exe`** *(opens cleanly in Standby Mode without auto-starting Chrome or port `8001`)*, open **Workflow Automation** → click **Start 1-Click Workflow** (or click **Start Proxy** in the top bar), complete your one-time Google AI Studio login inside an isolated profile, and connect Goose, T3 Code, or any OpenAI client to `http://127.0.0.1:8001/v1`.
 
 ### macOS Apple Silicon (`arm64` — M1 / M2 / M3 / M4)
-1. Download **`gaistudioproxy_1.4.0_macos-arm64.dmg`** from [**GitHub Releases → `v1.4.0`**](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.4.0), open it, and drag **`gaistudioproxy.app`** into **`Applications`**.
+1. Download **`gaistudioproxy_1.4.1_macos-arm64.dmg`** from [**GitHub Releases → `v1.4.1`**](https://github.com/T77GHOIB/gaistudioproxy/releases/tag/v1.4.1), open it, and drag **`gaistudioproxy.app`** into **`Applications`**.
 2. Clear the macOS quarantine attribute once in Terminal before first launch *(required for unsigned community builds)*:
    ```bash
    xattr -cr /Applications/gaistudioproxy.app
    ```
-3. Launch **`gaistudioproxy.app`** (persistent data & `cache.db` are stored cleanly in `~/Library/Application Support/gaistudioproxy`), run **Workflow Automation** or sign in via **Chrome CDP & Profiles**, and connect Goose / T3 Code / OpenAI clients to `http://127.0.0.1:8001/v1`.
+3. Launch **`gaistudioproxy.app`** (persistent data & `cache.db` are stored cleanly in `~/Library/Application Support/gaistudioproxy`), click **Start Proxy** or run **Workflow Automation**, and connect Goose / T3 Code / OpenAI clients to `http://127.0.0.1:8001/v1`.
 
 ### 🔒 Verify Binary Integrity (SHA-256)
 
 | Release | Platform | File | Size | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`v1.4.0`** *(Latest)* | **Windows 10/11 (`x64`)** | [`gaistudioproxy.exe`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.4.0/gaistudioproxy.exe) | `25,538,560` bytes (`24.36 MiB`) | `70ce3819648955599a14cea2126a32538dd8c0ffb3026dcefe7f0a21a1b5321b` |
-| **`v1.4.0`** *(Latest)* | **macOS Apple Silicon (`arm64`)** | [`gaistudioproxy_1.4.0_macos-arm64.dmg`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.4.0/gaistudioproxy_1.4.0_macos-arm64.dmg) | `9,138,374` bytes (`8.72 MiB`) | `ff059f0ada563ec00b6369263477871324a86805be097f8bd1b630386e9aae16` |
-| **`v1.4.0`** | **Checksums** | [`SHA256SUMS.txt`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.4.0/SHA256SUMS.txt) | `188` bytes | — |
+| **`v1.4.1`** *(Latest)* | **Windows 10/11 (`x64`)** | [`gaistudioproxy.exe`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.4.1/gaistudioproxy.exe) | `26,055,168` bytes (`24.85 MiB`) | `8f18d2d52d2e188af81394c07b7205bcc2f4dacc6b08e5987ff52c536666352a` |
+| **`v1.4.1`** *(Latest)* | **macOS Apple Silicon (`arm64`)** | [`gaistudioproxy_1.4.1_macos-arm64.dmg`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.4.1/gaistudioproxy_1.4.1_macos-arm64.dmg) | `15,412,233` bytes (`14.70 MiB`) | `6462e33888138ed628cd61bd313afe6b6326cc8b15bab821014c3b61ac87e929` |
+| **`v1.4.1`** | **Checksums** | [`SHA256SUMS.txt`](https://github.com/T77GHOIB/gaistudioproxy/releases/download/v1.4.1/SHA256SUMS.txt) | `188` bytes | — |
 
 Verify locally before running:
 
@@ -88,11 +91,11 @@ Verify locally before running:
 
 ```bash
 # macOS (Terminal)
-shasum -a 256 gaistudioproxy_1.4.0_macos-arm64.dmg
+shasum -a 256 gaistudioproxy_1.4.1_macos-arm64.dmg
 ```
 
 > [!NOTE]
-> Both `v1.4.0` binaries were compiled natively with pure-Rust TLS (`rustls-tls`) after passing full frontend unit tests (`vitest`), `cargo clippy --all-targets -- -D warnings` (0 warnings on Windows & macOS `aarch64-apple-darwin`), `cargo test` (`16/16` passing), and headless `--smoke-test` (`EXIT=0`). Always confirm your local digest matches [`SHA256SUMS.txt`](SHA256SUMS.txt).
+> Both `v1.4.1` binaries were compiled natively with pure-Rust TLS (`rustls-tls`) and static CRT (`0` VC++ Redistributable DLLs) after passing full frontend unit tests (`vitest` `9/9`), `cargo clippy --all-targets -- -D warnings` (`0` warnings on Windows x64 & macOS `aarch64-apple-darwin`), `cargo test` (`17/17` passing), and headless `--smoke-test` (`EXIT=0`). Always confirm your local digest matches [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
 ---
 
@@ -136,7 +139,7 @@ All `12` catalog models expose **`1,000,000` token context windows** and **Visio
 
 ---
 
-## 📸 Studio Showcase & Workspace Views (`v1.4.0` Pro-NOC UI)
+## 📸 Studio Showcase & Workspace Views (`v1.4.1` Pro-NOC UI)
 
 All 6 views below run cleanly in the synchronized **Dark Mode** desktop interface (also toggleable live to **Light Mode** from the top bar):
 
